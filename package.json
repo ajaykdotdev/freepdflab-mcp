@@ -1,0 +1,55 @@
+{
+  "name": "freepdflab-mcp",
+  "version": "0.1.1",
+  "mcpName": "io.github.ajaykdotdev/freepdflab",
+  "description": "FreePDFLab tools for AI agents: exam photo & signature resizer, compress PDF to KB, images to PDF and photo checks \u2014 files never leave your computer.",
+  "type": "module",
+  "bin": {
+    "freepdflab-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "type-check": "tsc --noEmit",
+    "inspect": "npx -y @modelcontextprotocol/inspector node dist/index.js"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "pdf",
+    "exam",
+    "photo-resizer",
+    "signature-resizer",
+    "compress-pdf",
+    "ssc",
+    "ibps",
+    "upsc"
+  ],
+  "homepage": "https://www.freepdflab.com",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "pdf-lib": "1.17.1",
+    "sharp": "0.35.6",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.3",
+    "tsup": "8.5.1",
+    "typescript": "5.6.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ajaykdotdev/freepdflab-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ajaykdotdev/freepdflab-mcp/issues"
+  },
+  "author": "Ajay Kushwaha"
+}
