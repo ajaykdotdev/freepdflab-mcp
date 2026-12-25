@@ -3,6 +3,10 @@
   "name": "io.github.ajaykdotdev/freepdflab",
   "title": "FreePDFLab",
   "description": "Resize exam photos & signatures to exact KB, compress PDFs to KB, images to PDF. Runs locally.",
+  "repository": {
+    "url": "https://github.com/ajaykdotdev/freepdflab-mcp",
+    "source": "github"
+  },
   "websiteUrl": "https://www.freepdflab.com/ai-connector",
   "version": "0.1.2",
   "packages": [
