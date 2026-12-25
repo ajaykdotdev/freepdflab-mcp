@@ -1,6 +1,6 @@
 {
   "name": "freepdflab-mcp",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "mcpName": "io.github.ajaykdotdev/freepdflab",
   "description": "FreePDFLab tools for AI agents: exam photo & signature resizer, compress PDF to KB, images to PDF and photo checks — files never leave your computer.",
   "type": "module",

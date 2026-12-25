@@ -36,6 +36,10 @@ codex mcp add freepdflab -- npx -y freepdflab-mcp
 
 Requires Node.js 20 or newer.
 
+> **First run:** `npx` downloads the package and its image library once, which can take longer than
+> your app waits — if it shows *Failed to connect* the first time, check again (e.g. `claude mcp list`)
+> and it will connect. After that it starts instantly.
+
 ## Tools
 
 | Tool | What it does |

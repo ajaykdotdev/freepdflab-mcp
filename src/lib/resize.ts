@@ -1,6 +1,8 @@
 import sharp, { type Sharp } from 'sharp';
 
 export interface ResizeTarget {
+  /** Document id from the exam preset ("photo", "signature", "thumb", "declaration"). */
+  id?: string;
   minKb: number;
   maxKb: number;
   width?: number;
@@ -15,6 +17,14 @@ export interface ResizeResult {
 }
 
 const MAX_FREE_SIDE = 1000;
+/** Signatures don't need more than this when the exam fixes no pixel size. */
+const MAX_SIGNATURE_SIDE = 500;
+
+/**
+ * Written documents (signature, declaration) are fitted inside the box on white so no stroke is
+ * ever cut off; photos and thumbs are centre-cropped so faces fill the frame.
+ */
+const fitsInsideBox = (id?: string) => id === 'signature' || id === 'declaration';
 
 /** Highest JPEG quality (30–95) whose output is at most `limit` bytes, or null. */
 async function bestUnder(image: Sharp, limit: number): Promise<Buffer | null> {
@@ -61,7 +71,8 @@ export async function resizeToKb(input: Buffer, target: ResizeTarget): Promise<R
   let width = target.width ?? meta.width ?? MAX_FREE_SIDE;
   let height = target.height ?? meta.height ?? MAX_FREE_SIDE;
   if (!fixed) {
-    const shrink = Math.min(1, MAX_FREE_SIDE / Math.max(width, height));
+    const maxSide = target.id === 'signature' ? MAX_SIGNATURE_SIDE : MAX_FREE_SIDE;
+    const shrink = Math.min(1, maxSide / Math.max(width, height));
     width = Math.round(width * shrink);
     height = Math.round(height * shrink);
   }
@@ -71,8 +82,11 @@ export async function resizeToKb(input: Buffer, target: ResizeTarget): Promise<R
     const image = sharp(input)
       .rotate()
       .flatten({ background: '#ffffff' })
-      // Fixed sizes are centre-cropped so faces and signatures are not stretched.
-      .resize(width, height, { fit: fixed ? 'cover' : 'fill' });
+      // Photos are centre-cropped; signatures and declarations are fitted on white so nothing is cut.
+      .resize(width, height, {
+        fit: !fixed ? 'fill' : fitsInsideBox(target.id) ? 'contain' : 'cover',
+        background: '#ffffff',
+      });
     data = await bestUnder(image, limit);
     if (!data) {
       if (fixed) throw new Error('This image is too detailed to fit the size limit. Try a plainer photo.');

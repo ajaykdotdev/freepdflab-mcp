@@ -9,7 +9,7 @@ import { assertFile, kb, outputPath, resolvePath } from './lib/files.js';
 import { imagesToPdf } from './lib/imagesToPdf.js';
 import { resizeToKb } from './lib/resize.js';
 
-const server = new McpServer({ name: 'freepdflab', version: '0.1.1' });
+const server = new McpServer({ name: 'freepdflab', version: '0.1.2' });
 
 const text = (body: string) => ({ content: [{ type: 'text' as const, text: body }] });
 const fail = (message: string) => ({ ...text(message), isError: true });
